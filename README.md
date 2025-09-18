@@ -26,7 +26,11 @@ A modern web application for tracking personal expenses and income, built with F
 4. Enable Firestore Database
 5. Go to Project Settings > Service Accounts
 6. Generate a new private key and download the JSON file
-7. Rename the downloaded file to `firebase-service-account.json` and place it in the project root
+7. **Important**: Copy the example file and add your credentials:
+   ```bash
+   cp firebase-service-account.example.json firebase-service-account.json
+   ```
+   Then edit `firebase-service-account.json` with your actual Firebase credentials.
 
 ### 3. Installation
 
@@ -43,7 +47,8 @@ A modern web application for tracking personal expenses and income, built with F
    This will help you configure Firebase and create the necessary files.
 
 4. (Alternative) Manual setup:
-   - Download your Firebase service account key and save it as `firebase-service-account.json`
+   - Copy `firebase-service-account.example.json` to `firebase-service-account.json`
+   - Edit `firebase-service-account.json` with your actual Firebase credentials
    - Create a `.env` file with your configuration:
      ```
      SECRET_KEY=your-secret-key-here
@@ -76,25 +81,29 @@ The application will be available at `http://localhost:5000`
 
 ```
 expense_tracker/
-├── app.py                          # Main Flask application
-├── requirements.txt                # Python dependencies
-├── firebase-service-account.json   # Firebase service account key
-├── .env                           # Environment variables
-├── templates/                     # HTML templates
+├── app.py                              # Main Flask application
+├── requirements.txt                    # Python dependencies
+├── firebase-service-account.json       # Firebase service account key (not in git)
+├── firebase-service-account.example.json # Example Firebase config
+├── .env                               # Environment variables (not in git)
+├── .gitignore                         # Git ignore rules
+├── templates/                         # HTML templates
 │   ├── base.html
 │   ├── login.html
 │   ├── register.html
 │   └── dashboard.html
 └── static/
     └── css/
-        └── style.css              # Custom styles
+        └── style.css                  # Custom styles
 ```
 
 ## Security Notes
 
-- Never commit your `firebase-service-account.json` file to version control
+- **Never commit your `firebase-service-account.json` file to version control**
+- The `.gitignore` file is configured to exclude sensitive files
 - Use a strong secret key in your `.env` file
 - Keep your Firebase project settings secure
+- Always use the example file as a template for your actual credentials
 
 ## Technologies Used
 
